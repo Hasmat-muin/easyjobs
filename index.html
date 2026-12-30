@@ -132,7 +132,7 @@
     }
     .course-thumb img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
     .course-tag {
-      position: absolute; top: 6px; left: 6px; background: var(--navy);
+      position: absolute; top: 6px; right: 6px; background: var(--navy);
       color: var(--gold-light); font-size: 10px; font-weight: 700;
       padding: 2px 7px; border-radius: 10px; z-index: 1;
     }
@@ -549,8 +549,9 @@
           </div>
           <div class="form-group">
             <label>Banner Background Image (ঐচ্ছিক)</label>
+            <input type="text" id="bImageUrl" class="form-control" placeholder="Cloudinary বা যেকোনো ছবির লিংক (https://...)" style="margin-bottom:6px;" />
             <input type="file" id="bImage" class="form-control" accept="image/*" />
-            <small>Recommended size: 800 × 320 px (5:2 ratio) — Uploads to Cloudinary</small>
+            <small>লিংক দিন অথবা ফাইল আপলোড করুন • Recommended: 800 × 320 px (5:2 ratio)</small>
           </div>
           <div style="display:flex; gap:8px; margin-bottom:14px;">
             <button class="btn btn-primary" id="bannerSubmitBtn" onclick="saveBannerDraft()">+ Add Banner (Draft)</button>
@@ -582,9 +583,10 @@
             <input type="text" id="cMeta" class="form-control" placeholder="যেমন: ৪০টি ক্লাস • ৩ মাস • ৳২,০০০" />
           </div>
           <div class="form-group">
-            <label>Thumbnail Image Upload</label>
+            <label>Thumbnail Image (লিংক বা আপলোড)</label>
+            <input type="text" id="cThumbUrl" class="form-control" placeholder="Cloudinary বা যেকোনো ছবির লিংক (https://...)" style="margin-bottom:6px;" />
             <input type="file" id="cThumb" class="form-control" accept="image/*" />
-            <small>Recommended size: 600 × 400 px (3:2 ratio) — Uploads to Cloudinary</small>
+            <small>লিংক দিন অথবা ফাইল আপলোড করুন • Recommended: 600 × 400 px (3:2 ratio)</small>
           </div>
           <div style="display:flex; gap:8px; margin-bottom:14px;">
             <button class="btn btn-primary" id="courseSubmitBtn" onclick="saveCourseDraft()">+ Add Course (Draft)</button>
@@ -606,12 +608,12 @@
             </select>
           </div>
           <div class="form-group">
-            <label>Chapter Name (অধ্যায়)</label>
+            <label>Chapter (অধ্যায়)</label>
             <input type="text" id="vChapter" class="form-control" placeholder="যেমন: অধ্যায় ১: ধ্বনি ও বর্ণ" />
           </div>
           <div class="form-group">
-            <label>Video Title (ভিডিও শিরোনাম)</label>
-            <input type="text" id="vTitle" class="form-control" placeholder="যেমন: পর্ব ০১ - বেসিক ক্লাস" />
+            <label>Video Title (ক্লাসের শিরোনাম)</label>
+            <input type="text" id="vTitle" class="form-control" placeholder="যেমন: ধ্বনি ও বর্ণ প্রকরণ - পর্ব ০১" />
           </div>
           <div class="form-group">
             <label>YouTube Link</label>
@@ -643,9 +645,10 @@
             <input type="text" id="tBio" class="form-control" placeholder="যেমন: এমএ (বাংলা), ৮ বছরের অভিজ্ঞতা" />
           </div>
           <div class="form-group">
-            <label>Teacher Photo Upload</label>
+            <label>Teacher Photo (লিংক বা আপলোড)</label>
+            <input type="text" id="tPhotoUrl" class="form-control" placeholder="Cloudinary বা যেকোনো ছবির লিংক (https://...)" style="margin-bottom:6px;" />
             <input type="file" id="tPhoto" class="form-control" accept="image/*" />
-            <small>Recommended photo size: 400 × 400 px (1:1 Square) — Uploads to Cloudinary</small>
+            <small>লিংক দিন অথবা ফাইল আপলোড করুন • Recommended: 400 × 400 px (1:1 Square)</small>
           </div>
           <div class="form-group">
             <label>Facebook / X / WhatsApp Links (ঐচ্ছিক)</label>
@@ -708,9 +711,10 @@
             <textarea id="tmBio" class="form-control" rows="2" placeholder="সংক্ষিপ্ত পরিচিতি..."></textarea>
           </div>
           <div class="form-group">
-            <label>Photo Upload</label>
+            <label>Photo (লিংক বা আপলোড)</label>
+            <input type="text" id="tmPhotoUrl" class="form-control" placeholder="Cloudinary বা যেকোনো ছবির লিংক (https://...)" style="margin-bottom:6px;" />
             <input type="file" id="tmPhoto" class="form-control" accept="image/*" />
-            <small>Recommended size: 400 × 400 px (1:1 Square) — Uploads to Cloudinary</small>
+            <small>লিংক দিন অথবা ফাইল আপলোড করুন • Recommended: 400 × 400 px (1:1 Square)</small>
           </div>
           <div class="form-group">
             <label>Phone / Facebook / WhatsApp (ঐচ্ছিক)</label>
@@ -734,9 +738,10 @@
             </div>
           </div>
           <div class="form-group">
-            <label>Website Logo Upload</label>
+            <label>Website Logo (লিংক বা আপলোড)</label>
+            <input type="text" id="logoUrl" class="form-control" placeholder="Cloudinary বা যেকোনো লোগোর লিংক (https://...)" style="margin-bottom:6px;" />
             <input type="file" id="logoFile" class="form-control" accept="image/*" />
-            <small>Recommended logo size: 200 × 200 px (1:1 Square, PNG/JPG/WebP) — Uploads to Cloudinary</small>
+            <small>লিংক দিন অথবা ফাইল আপলোড করুন • Recommended: 200 × 200 px (1:1 Square)</small>
           </div>
           <div style="display:flex; gap:8px;">
             <button class="btn btn-primary" onclick="applyLogoDraft()">Apply Logo (Draft)</button>
@@ -946,10 +951,11 @@
 
       slider.innerHTML = list.map((s, i) => `
         <div class="hero-slide ${i === currentSlide ? "active" : ""}" ${s.image ? `style="background-image:url('${s.image}')"` : ""}>
-          ${s.image ? `<div class="hero-slide-overlay"></div>` : ""}
-          ${s.badge ? `<span class="hero-badge">${s.badge}</span>` : ""}
-          <h2>${s.title}</h2>
-          <p>${s.desc || ""}</p>
+          ${s.image ? "" : `
+            ${s.badge ? `<span class="hero-badge">${s.badge}</span>` : ""}
+            <h2>${s.title}</h2>
+            <p>${s.desc || ""}</p>
+          `}
         </div>
       `).join("");
       dots.innerHTML = list.map((_, i) => `
@@ -1273,17 +1279,26 @@
       const badge = document.getElementById("bBadge").value.trim();
       const title = document.getElementById("bTitle").value.trim();
       const desc = document.getElementById("bDesc").value.trim();
+      const urlVal = document.getElementById("bImageUrl").value.trim();
       if (!title) return showToast("ব্যানারের শিরোনাম লিখুন!");
-      readImage(document.getElementById("bImage"), image => {
-        if (id) {
-          const idx = draftState.banners.findIndex(x => x.id === id);
-          if (idx > -1) draftState.banners[idx] = Object.assign({}, draftState.banners[idx], { badge, title, desc, image: image || draftState.banners[idx].image });
-        } else {
-          draftState.banners.push({ id: "b" + Date.now(), badge, title, desc, image });
-        }
-        setUnsaved(true); resetBannerForm(); renderAdminLists();
-        showToast("ড্রাফটে সেভ হয়েছে। Save Changes করুন!");
-      });
+      const fileInput = document.getElementById("bImage");
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        readImage(fileInput, image => {
+          applyBannerSave(id, badge, title, desc, image || urlVal);
+        });
+      } else {
+        applyBannerSave(id, badge, title, desc, urlVal);
+      }
+    }
+    function applyBannerSave(id, badge, title, desc, image) {
+      if (id) {
+        const idx = draftState.banners.findIndex(x => x.id === id);
+        if (idx > -1) draftState.banners[idx] = Object.assign({}, draftState.banners[idx], { badge, title, desc, image: image || draftState.banners[idx].image });
+      } else {
+        draftState.banners.push({ id: "b" + Date.now(), badge, title, desc, image });
+      }
+      setUnsaved(true); resetBannerForm(); renderAdminLists();
+      showToast("ড্রাফটে সেভ হয়েছে। Save Changes করুন!");
     }
     function editBanner(id) {
       const b = draftState && draftState.banners.find(x => x.id === id);
@@ -1292,12 +1307,13 @@
       document.getElementById("bBadge").value = b.badge || "";
       document.getElementById("bTitle").value = b.title || "";
       document.getElementById("bDesc").value = b.desc || "";
+      document.getElementById("bImageUrl").value = b.image || "";
       document.getElementById("bannerSubmitBtn").textContent = "Update Banner (Draft)";
       document.getElementById("bannerCancelBtn").style.display = "inline-block";
     }
     function resetBannerForm() {
       document.getElementById("editBannerId").value = "";
-      ["bBadge", "bTitle", "bDesc", "bImage"].forEach(i => document.getElementById(i).value = "");
+      ["bBadge", "bTitle", "bDesc", "bImageUrl", "bImage"].forEach(i => document.getElementById(i).value = "");
       document.getElementById("bannerSubmitBtn").textContent = "+ Add Banner (Draft)";
       document.getElementById("bannerCancelBtn").style.display = "none";
     }
@@ -1316,16 +1332,25 @@
       const short = document.getElementById("cShort").value.trim();
       const details = document.getElementById("cDetails").value.trim();
       const meta = document.getElementById("cMeta").value.trim();
-      readImage(document.getElementById("cThumb"), imgData => {
-        if (id) {
-          const idx = draftState.courses.findIndex(x => x.id === id);
-          if (idx > -1) draftState.courses[idx] = Object.assign({}, draftState.courses[idx], { title, tag, short, details, meta, thumb: imgData || draftState.courses[idx].thumb });
-        } else {
-          draftState.courses.push({ id: "c" + Date.now(), title, tag, short, details, meta, thumb: imgData });
-        }
-        setUnsaved(true); resetCourseForm(); renderAdminLists();
-        showToast("ড্রাফটে সেভ হয়েছে। Save Changes করুন!");
-      });
+      const urlVal = document.getElementById("cThumbUrl").value.trim();
+      const fileInput = document.getElementById("cThumb");
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        readImage(fileInput, imgData => {
+          applyCourseSave(id, title, tag, short, details, meta, imgData || urlVal);
+        });
+      } else {
+        applyCourseSave(id, title, tag, short, details, meta, urlVal);
+      }
+    }
+    function applyCourseSave(id, title, tag, short, details, meta, imgData) {
+      if (id) {
+        const idx = draftState.courses.findIndex(x => x.id === id);
+        if (idx > -1) draftState.courses[idx] = Object.assign({}, draftState.courses[idx], { title, tag, short, details, meta, thumb: imgData || draftState.courses[idx].thumb });
+      } else {
+        draftState.courses.push({ id: "c" + Date.now(), title, tag, short, details, meta, thumb: imgData });
+      }
+      setUnsaved(true); resetCourseForm(); renderAdminLists();
+      showToast("ড্রাফটে সেভ হয়েছে। Save Changes করুন!");
     }
     function editCourse(id) {
       const c = draftState && draftState.courses.find(x => x.id === id);
@@ -1336,12 +1361,13 @@
       document.getElementById("cShort").value = c.short || "";
       document.getElementById("cDetails").value = c.details || "";
       document.getElementById("cMeta").value = c.meta || "";
+      document.getElementById("cThumbUrl").value = c.thumb || "";
       document.getElementById("courseSubmitBtn").textContent = "Update Course (Draft)";
       document.getElementById("courseCancelBtn").style.display = "inline-block";
     }
     function resetCourseForm() {
       document.getElementById("editCourseId").value = "";
-      ["cTitle", "cTag", "cShort", "cDetails", "cMeta", "cThumb"].forEach(i => document.getElementById(i).value = "");
+      ["cTitle", "cTag", "cShort", "cDetails", "cMeta", "cThumbUrl", "cThumb"].forEach(i => document.getElementById(i).value = "");
       document.getElementById("courseSubmitBtn").textContent = "+ Add Course (Draft)";
       document.getElementById("courseCancelBtn").style.display = "none";
     }
@@ -1402,17 +1428,26 @@
       const fb = document.getElementById("tFb").value.trim();
       const x = document.getElementById("tX").value.trim();
       const wa = document.getElementById("tWa").value.trim();
+      const urlVal = document.getElementById("tPhotoUrl").value.trim();
       if (!name || !subject) return showToast("নাম ও বিষয় দিন!");
-      readImage(document.getElementById("tPhoto"), photo => {
-        if (id) {
-          const idx = draftState.teachers.findIndex(item => item.id === id);
-          if (idx > -1) draftState.teachers[idx] = Object.assign({}, draftState.teachers[idx], { name, subject, bio, fb, x, wa, photo: photo || draftState.teachers[idx].photo });
-        } else {
-          draftState.teachers.push({ id: "t" + Date.now(), name, subject, bio, photo, fb, x, wa });
-        }
-        setUnsaved(true); resetTeacherForm(); renderAdminLists();
-        showToast("ড্রাফটে সেভ হয়েছে। Save Changes করুন!");
-      });
+      const fileInput = document.getElementById("tPhoto");
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        readImage(fileInput, photo => {
+          applyTeacherSave(id, name, subject, bio, fb, x, wa, photo || urlVal);
+        });
+      } else {
+        applyTeacherSave(id, name, subject, bio, fb, x, wa, urlVal);
+      }
+    }
+    function applyTeacherSave(id, name, subject, bio, fb, x, wa, photo) {
+      if (id) {
+        const idx = draftState.teachers.findIndex(item => item.id === id);
+        if (idx > -1) draftState.teachers[idx] = Object.assign({}, draftState.teachers[idx], { name, subject, bio, fb, x, wa, photo: photo || draftState.teachers[idx].photo });
+      } else {
+        draftState.teachers.push({ id: "t" + Date.now(), name, subject, bio, photo, fb, x, wa });
+      }
+      setUnsaved(true); resetTeacherForm(); renderAdminLists();
+      showToast("ড্রাফটে সেভ হয়েছে। Save Changes করুন!");
     }
     function editTeacher(id) {
       const t = draftState && draftState.teachers.find(item => item.id === id);
@@ -1421,6 +1456,7 @@
       document.getElementById("tName").value = t.name || "";
       document.getElementById("tSubject").value = t.subject || "";
       document.getElementById("tBio").value = t.bio || "";
+      document.getElementById("tPhotoUrl").value = t.photo || "";
       document.getElementById("tFb").value = t.fb || "";
       document.getElementById("tX").value = t.x || "";
       document.getElementById("tWa").value = t.wa || "";
@@ -1429,7 +1465,7 @@
     }
     function resetTeacherForm() {
       document.getElementById("editTeacherId").value = "";
-      ["tName", "tSubject", "tBio", "tPhoto", "tFb", "tX", "tWa"].forEach(i => document.getElementById(i).value = "");
+      ["tName", "tSubject", "tBio", "tPhotoUrl", "tPhoto", "tFb", "tX", "tWa"].forEach(i => document.getElementById(i).value = "");
       document.getElementById("teacherSubmitBtn").textContent = "+ Add Teacher (Draft)";
       document.getElementById("teacherCancelBtn").style.display = "none";
     }
@@ -1481,17 +1517,26 @@
       const phone = document.getElementById("tmPhone").value.trim();
       const fb = document.getElementById("tmFb").value.trim();
       const wa = document.getElementById("tmWa").value.trim();
+      const urlVal = document.getElementById("tmPhotoUrl").value.trim();
       if (!name || !role) return showToast("নাম ও পদবি দিন!");
-      readImage(document.getElementById("tmPhoto"), photo => {
-        if (id) {
-          const idx = draftState.team.findIndex(x => x.id === id);
-          if (idx > -1) draftState.team[idx] = Object.assign({}, draftState.team[idx], { name, role, bio, phone, fb, wa, photo: photo || draftState.team[idx].photo });
-        } else {
-          draftState.team.push({ id: "tm" + Date.now(), name, role, bio, phone, fb, wa, photo });
-        }
-        setUnsaved(true); resetTeamForm(); renderAdminLists();
-        showToast("ড্রাফটে সেভ হয়েছে। Save Changes করুন!");
-      });
+      const fileInput = document.getElementById("tmPhoto");
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        readImage(fileInput, photo => {
+          applyTeamSave(id, name, role, bio, phone, fb, wa, photo || urlVal);
+        });
+      } else {
+        applyTeamSave(id, name, role, bio, phone, fb, wa, urlVal);
+      }
+    }
+    function applyTeamSave(id, name, role, bio, phone, fb, wa, photo) {
+      if (id) {
+        const idx = draftState.team.findIndex(x => x.id === id);
+        if (idx > -1) draftState.team[idx] = Object.assign({}, draftState.team[idx], { name, role, bio, phone, fb, wa, photo: photo || draftState.team[idx].photo });
+      } else {
+        draftState.team.push({ id: "tm" + Date.now(), name, role, bio, phone, fb, wa, photo });
+      }
+      setUnsaved(true); resetTeamForm(); renderAdminLists();
+      showToast("ড্রাফটে সেভ হয়েছে। Save Changes করুন!");
     }
     function editTeamMember(id) {
       const m = draftState && draftState.team.find(x => x.id === id);
@@ -1500,6 +1545,7 @@
       document.getElementById("tmName").value = m.name || "";
       document.getElementById("tmRole").value = m.role || "";
       document.getElementById("tmBio").value = m.bio || "";
+      document.getElementById("tmPhotoUrl").value = m.photo || "";
       document.getElementById("tmPhone").value = m.phone || "";
       document.getElementById("tmFb").value = m.fb || "";
       document.getElementById("tmWa").value = m.wa || "";
@@ -1508,7 +1554,7 @@
     }
     function resetTeamForm() {
       document.getElementById("editTeamId").value = "";
-      ["tmName", "tmRole", "tmBio", "tmPhoto", "tmPhone", "tmFb", "tmWa"].forEach(i => document.getElementById(i).value = "");
+      ["tmName", "tmRole", "tmBio", "tmPhotoUrl", "tmPhoto", "tmPhone", "tmFb", "tmWa"].forEach(i => document.getElementById(i).value = "");
       document.getElementById("teamSubmitBtn").textContent = "+ Add Profile (Draft)";
       document.getElementById("teamCancelBtn").style.display = "none";
     }
@@ -1520,14 +1566,28 @@
 
     function applyLogoDraft() {
       if (!draftState) return;
-      readImage(document.getElementById("logoFile"), logo => {
-        if (!logo) return showToast("একটি লোগো ফাইল সিলেক্ট করুন!");
-        draftState.logo = logo; setUnsaved(true); renderAdminLogoPreview();
-      });
+      const urlVal = document.getElementById("logoUrl").value.trim();
+      const fileInput = document.getElementById("logoFile");
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        readImage(fileInput, logo => {
+          const finalLogo = logo || urlVal;
+          if (!finalLogo) return showToast("একটি লোগো ফাইল বা লিংক দিন!");
+          draftState.logo = finalLogo; setUnsaved(true); renderAdminLogoPreview();
+          showToast("লোগো ড্রাফটে যুক্ত হয়েছে। Save Changes করুন!");
+        });
+      } else if (urlVal) {
+        draftState.logo = urlVal; setUnsaved(true); renderAdminLogoPreview();
+        showToast("লোগো লিংক ড্রাফটে যুক্ত হয়েছে। Save Changes করুন!");
+      } else {
+        showToast("একটি লোগো ফাইল সিলেক্ট করুন অথবা লিংক দিন!");
+      }
     }
     function resetLogoDraft() {
       if (!draftState) return;
-      draftState.logo = ""; setUnsaved(true); renderAdminLogoPreview();
+      draftState.logo = "";
+      const logoUrl = document.getElementById("logoUrl");
+      if (logoUrl) logoUrl.value = "";
+      setUnsaved(true); renderAdminLogoPreview();
     }
 
     function renderAdminLists() {
