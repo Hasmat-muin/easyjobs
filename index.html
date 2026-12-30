@@ -78,14 +78,19 @@
     .hero-wrap {
       position: relative; border-radius: var(--radius); overflow: hidden;
       background: linear-gradient(135deg, var(--navy), var(--navy-light));
-      color: var(--white); height: 170px; margin-bottom: 10px;
+      color: var(--white); aspect-ratio: 5 / 2; width: 100%; height: auto;
+      min-height: 132px; margin-bottom: 10px;
       box-shadow: var(--shadow); touch-action: pan-y;
     }
     .hero-slide {
-      position: absolute; inset: 0; padding: 20px;
+      position: absolute; inset: 0; padding: 16px 20px;
       display: flex; flex-direction: column; justify-content: center;
       opacity: 0; transition: opacity 0.45s ease;
       background-size: cover; background-position: center; pointer-events: none;
+    }
+    .hero-slide.has-image { padding: 0; background: var(--navy); }
+    .hero-slide.has-image img {
+      width: 100%; height: 100%; object-fit: contain; display: block;
     }
     .hero-slide.active { opacity: 1; pointer-events: auto; }
     .hero-slide-overlay {
@@ -220,10 +225,10 @@
     }
     .teacher-top { display: flex; gap: 12px; align-items: flex-start; }
     .teacher-photo {
-      width: 104px; height: 104px; border-radius: 12px; background: #e2e8f0;
+      width: 132px; height: 132px; border-radius: 12px; background: #e2e8f0;
       flex-shrink: 0; overflow: hidden; border: 1px solid var(--border);
     }
-    .teacher-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .teacher-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
     .teacher-meta h3 { font-size: 15px; color: var(--navy); margin-bottom: 2px; }
     .teacher-sub {
       display: inline-block; font-size: 11px; font-weight: 700;
@@ -950,8 +955,8 @@
       if (currentSlide >= list.length) currentSlide = 0;
 
       slider.innerHTML = list.map((s, i) => `
-        <div class="hero-slide ${i === currentSlide ? "active" : ""}" ${s.image ? `style="background-image:url('${s.image}')"` : ""}>
-          ${s.image ? "" : `
+        <div class="hero-slide ${i === currentSlide ? "active" : ""} ${s.image ? "has-image" : ""}">
+          ${s.image ? `<img src="${s.image}" alt="${s.title || "Banner"}" />` : `
             ${s.badge ? `<span class="hero-badge">${s.badge}</span>` : ""}
             <h2>${s.title}</h2>
             <p>${s.desc || ""}</p>
